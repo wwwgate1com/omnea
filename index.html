@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مُنشئ التقارير</title>
+<style>
+:root{box-sizing:border-box;--bg:#f4f1ec;--card:#fff;--tx:#1d1b18;--mu:#6b665e;--bd:#ddd6ca;--ac:#7a3e2b;--acx:#fff;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1917;--card:#262321;--tx:#f0ece6;--mu:#a39d94;--bd:#3a3632;--ac:#e0916f;--acx:#1b1917;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1917;--card:#262321;--tx:#f0ece6;--mu:#a39d94;--bd:#3a3632;--ac:#e0916f;--acx:#1b1917;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:12px}
+h1{font-size:20px;margin:6px 0 12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:12px}
+details summary{font-weight:600;cursor:pointer;padding:2px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:12px;color:var(--mu);margin-bottom:3px}
+input,textarea,select{width:100%;font:inherit;font-size:15px;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx)}
+textarea{min-height:170px;resize:vertical}
+.full{grid-column:1/-1}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chk{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--tx)}
+.chk input{width:auto}
+.hint{font-size:12px;color:var(--mu);margin-top:6px}
+button{font:inherit;padding:10px 14px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
+button.p{background:var(--ac);color:var(--acx);border-color:var(--ac);font-weight:600}
+#info{font-size:13px;color:var(--mu)}
+#out{direction:ltr;display:flex;flex-direction:column;align-items:center;gap:14px;overflow:hidden}
+.pg{width:210mm;height:297mm;background:#fff;color:#000;position:relative;box-shadow:0 2px 10px rgba(0,0,0,.25);flex:none;overflow:hidden}
+.body{position:absolute;left:22mm;right:22mm;top:22mm;height:250mm;overflow:hidden;font-family:"Times New Roman",Times,"Noto Naskh Arabic",serif;line-height:1.55;text-align:justify}
+.body p{margin:0 0 .7em}
+.body h2{margin:.4em 0 .5em;font-size:1.3em}
+.num{position:absolute;bottom:10mm;left:0;right:0;text-align:center;font:11pt "Times New Roman",serif;color:#333}
+.cover{border:2px solid #222;position:absolute;inset:10mm;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:16mm 14mm;text-align:center;font-family:"Times New Roman",Times,serif}
+.cover::before{content:"";position:absolute;inset:2mm;border:.6mm solid #222;pointer-events:none}
+.cover .u{font-size:24pt;font-weight:700;letter-spacing:.5px;line-height:1.25}
+.cover .d{font-size:16pt;margin-top:4mm}
+.cover .t{font-size:26pt;font-weight:700;line-height:1.3;margin:0 6mm}
+.cover .s{font-size:15pt;margin-top:5mm}
+.cover .m{font-size:15pt;line-height:1.9;width:100%;text-align:left}
+.cover .m b{display:inline-block;min-width:44mm}
+.cover hr{width:40%;border:0;border-top:1.5px solid #222;margin:5mm auto}
+@media print{
+ @page{size:A4;margin:0}
+ html,body{background:#fff}
+ .ui{display:none!important}
+ .wrap{padding:0;max-width:none}
+ #out{display:block;zoom:1!important}
+ .pg{box-shadow:none;margin:0;break-after:page;page-break-after:always}
+ .pg:last-child{break-after:auto;page-break-after:auto}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="ui">
+<h1>📄 مُنشئ التقارير</h1>
+<div class="card">
+<details>
+<summary>⚙️ إعدادات الغلاف</summary>
+<div class="grid">
+<div class="full"><label>اسم الجامعة</label><input id="uni" dir="auto"></div>
+<div><label>القسم</label><input id="dept" dir="auto"></div>
+<div><label>المرحلة</label><input id="stage" dir="auto"></div>
+<div><label>إعداد الطالبة (Prepared by)</label><input id="name" dir="auto"></div>
+<div><label>اسم الدكتور (Supervised by)</label><input id="doc" dir="auto" placeholder="Dr. ..."></div>
+<div><label>المادة</label><input id="subj" dir="auto" placeholder="Physics"></div>
+<div><label>التاريخ / السنة الدراسية</label><input id="date" dir="auto" placeholder="2026 - 2027"></div>
+<div class="full"><label>عنوان التقرير (الموضوع)</label><input id="title" dir="auto" placeholder="Report title"></div>
+<div class="full row"><label class="chk"><input type="checkbox" id="cov" checked> إظهار صفحة الغلاف</label><label class="chk"><input type="checkbox" id="pn" checked> ترقيم الصفحات</label></div>
+</div>
+</details>
+</div>
+<div class="card">
+<label>نص التقرير (عربي / إنكليزي). ابدئي السطر بعلامة # ليصير عنواناً.</label>
+<textarea id="txt" dir="auto" placeholder="الصقي الجواب هنا..."></textarea>
+<div class="grid">
+<div><label>عدد صفحات النص (فارغ = حسب النص)</label><input id="pages" type="number" min="1" max="60" placeholder="تلقائي"></div>
+<div><label>حجم الخط (عند التلقائي): <span id="fsv">13</span></label><input id="fs" type="range" min="10" max="18" value="13"></div>
+</div>
+<div class="row" style="margin-top:10px"><button class="p" id="go">تحديث</button><button class="p" id="pdf">⬇️ حفظ PDF</button><span id="info"></span></div>
+<div class="hint" id="msg">زر «حفظ PDF» ينزّل الملف بحجم A4.</div>
+</div>
+</div>
+<div id="out"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const DEF={uni:"University of Artificial Intelligence Technology",dept:"Engineering",stage:"First Stage",name:"OMNIA EMAD ADEEB",doc:"",subj:"",date:"",title:"",txt:"",pages:"",fs:"13",cov:true,pn:true};
+const ids=Object.keys(DEF);
+let S={...DEF};
+try{const r=localStorage.getItem("rm1");if(r){S={...DEF,...JSON.parse(r)};S.uni=S.uni||DEF.uni}}catch(e){}
+ids.forEach(k=>{const e=$(k);if(typeof DEF[k]==="boolean")e.checked=S[k];else e.value=S[k]});
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const AR=/[\u0600-\u06FF]/;
+const dir=s=>AR.test(s)?"rtl":"ltr";
+function read(){ids.forEach(k=>{const e=$(k);S[k]=typeof DEF[k]==="boolean"?e.checked:e.value});$("fsv").textContent=S.fs;try{localStorage.setItem("rm1",JSON.stringify(S))}catch(e){}}
+function mk(cls){const d=document.createElement("div");d.className="pg";d.innerHTML='<div class="body"></div>';d.firstChild.style.fontSize=cls+"pt";return d}
+function cover(){
+ const d=document.createElement("div");d.className="pg";
+ const row=(a,b)=>b?`<div><b>${a}</b>: ${esc(b)}</div>`:"";
+ d.innerHTML=`<div class="cover"><div><div class="u" dir="auto">${esc(S.uni)}</div><div class="d" dir="auto">${esc(S.dept)}</div><div class="d" dir="auto">${esc(S.stage)}</div></div>
+ <div><hr><div class="t" dir="auto">${esc(S.title)||"&nbsp;"}</div><div class="s" dir="auto">${esc(S.subj)}</div><hr></div>
+ <div class="m">${row("Prepared by",S.name)}${row("Supervised by",S.doc)}${row("Date",S.date)}</div></div>`;
+ return d;
+}
+function blocks(){
+ return S.txt.split(/\n+/).map(s=>s.trim()).filter(Boolean).map(l=>{
+  if(l[0]==="#")return{h:1,t:l.replace(/^#+\s*/,"")};return{h:0,t:l}});
+}
+function build(fs,out){
+ const bl=blocks();let pages=[];let pg=mk(fs);out.appendChild(pg);pages.push(pg);
+ const num=()=>{};
+ const add=(tag,t,cont)=>{
+  let body=pg.firstChild;const el=document.createElement(tag);el.dir=dir(t);el.textContent=t;body.appendChild(el);
+  if(body.scrollHeight<=body.clientHeight+1)return null;
+  if(body.children.length>1){body.removeChild(el);pg=mk(fs);out.appendChild(pg);pages.push(pg);return add(tag,t)}
+  // split words
+  const w=t.split(" ");let lo=1,hi=w.length;
+  while(lo<hi){const m=Math.ceil((lo+hi)/2);el.textContent=w.slice(0,m).join(" ");if(body.scrollHeight<=body.clientHeight+1)lo=m;else hi=m-1}
+  el.textContent=w.slice(0,lo).join(" ");
+  const rest=w.slice(lo).join(" ");
+  if(!rest)return null;
+  pg=mk(fs);out.appendChild(pg);pages.push(pg);return add(tag,rest);
+ };
+ bl.forEach(b=>add(b.h?"h2":"p",b.t));
+ return pages;
+}
+function render(){
+ read();
+ const out=$("out");out.style.zoom=1;out.innerHTML="";
+ let off=S.cov?1:0;
+ if(S.cov)out.appendChild(cover());
+ const tmp=document.createElement("div");tmp.style.cssText="display:contents";out.appendChild(tmp);
+ const N=parseInt(S.pages);let fs=parseFloat(S.fs);
+ if(N>0){
+  let best=9;
+  for(let f=18;f>=9;f-=.5){tmp.innerHTML="";const p=build(f,tmp);if(p.length<=N){best=f;break}}
+  fs=best;
+ }
+ tmp.innerHTML="";const pages=build(fs,tmp);
+ pages.forEach((p,i)=>{if(S.pn){const n=document.createElement("div");n.className="num";n.textContent=i+1+off;p.appendChild(n)}});
+ while(tmp.firstChild)out.insertBefore(tmp.firstChild,tmp);tmp.remove();
+ if(!S.txt.trim()&&pages.length===1&&!pages[0].firstChild.children.length&&S.cov){pages[0].remove()}
+ $("info").textContent=(S.cov?"غلاف + ":"")+pages.length+" صفحة";
+ const w=Math.min(document.documentElement.clientWidth-24,900);
+ out.style.zoom=Math.min(1,w/794);
+}
+let t;ids.forEach(k=>$(k).addEventListener("input",()=>{read();clearTimeout(t);t=setTimeout(render,500)}));
+$("go").onclick=render;
+let DL=null;(async()=>{try{DL=await claude.use("downloads")}catch(e){}})();
+$("pdf").onclick=async()=>{
+ const m=$("msg");const out=$("out");
+ if(!window.html2canvas||!window.jspdf){m.textContent="مكتبة PDF ما تحمّلت، جربي مرة ثانية.";return}
+ m.textContent="جاري تجهيز الملف...";
+ const z=out.style.zoom;out.style.zoom=1;
+ try{
+  const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:"mm",format:"a4",compress:true});
+  const pgs=[...out.querySelectorAll(".pg")];
+  for(let i=0;i<pgs.length;i++){
+   const c=await html2canvas(pgs[i],{scale:2,backgroundColor:"#fff",useCORS:false});
+   if(i)doc.addPage();
+   doc.addImage(c.toDataURL("image/jpeg",.92),"JPEG",0,0,210,297);
+  }
+  out.style.zoom=z;
+  const blob=doc.output("blob");
+  const nm=((S.title||"Report").replace(/[^\w\u0600-\u06FF ]/g,"").trim()||"Report")+".pdf";
+  if(DL){await DL.save({filename:nm,data:blob});m.textContent="تم ✅"}
+  else{const u=URL.createObjectURL(blob);const l=document.createElement("a");l.href=u;l.download=nm;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);m.textContent="تم ✅"}
+ }catch(e){out.style.zoom=z;m.textContent=(e&&e.code==="declined")?"تم الإلغاء.":"صار خطأ بالحفظ، جربي مرة ثانية."}
+};
+addEventListener("resize",()=>{clearTimeout(t);t=setTimeout(render,200)});
+render();
+</script>
+</body>
+</html>
